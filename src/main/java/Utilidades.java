@@ -33,3 +33,70 @@ public class Utilidades {
         return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
     }
 }
+
+
+
+import java.util.Scanner;
+public class Utilidades {
+    public static String leerCadena(Scanner teclado, String s) {
+        System.out.print(s);
+        return teclado.nextLine();
+    }
+
+
+    public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo){
+        while (true) {
+            System.out.print(mensaje);
+            String linea = teclado.nextLine();
+            try {
+                int numero = Integer.parseInt(linea);
+                if (numero >= minimo && numero <= maximo) {
+                    return numero;
+                }
+            } catch (NumberFormatException e) {
+            }
+        }
+    }
+
+
+    public static int diaSemanaAPosicion(String dia){
+        if (dia == null || dia.length() != 1) {
+            return -1;
+        }
+        switch (Character.toUpperCase(dia.charAt(0))) {
+            case 'L': return 0;
+            case 'M': return 1;
+            case 'X': return 2;
+            case 'J': return 3;
+            case 'V': return 4;
+            case 'S': return 5;
+            case 'D': return 6;
+            default:  return -1;
+        }
+    }
+
+    public static String posicionADiaSemana(int pos){
+        if (pos < 0 || pos > 6) {
+            return "Desconocido";
+        }
+        switch (pos) {
+            case 0: return "Lunes";
+            case 1: return "Martes";
+            case 2: return "Miércoles";
+            case 3: return "Jueves";
+            case 4: return "Viernes";
+            case 5: return "Sábado";
+            case 6: return "Domingo";
+            default: return "Desconocido";
+        }
+    }
+
+    public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
+        int posicion;
+        do {
+            System.out.print(mensaje);
+            posicion = diaSemanaAPosicion(teclado.nextLine());
+        } while (posicion == -1);
+        return posicion;
+    }
+}
