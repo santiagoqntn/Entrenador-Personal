@@ -7,9 +7,9 @@ public class Utilidades {
 
 
     /**
-     * @param teclado
-     * @param s
-     * @return
+     * @param teclado la cadena que lee
+     * @param s el mensaje que devuelve
+     * @return la línea leída
      */
     public static String leerCadena(Scanner teclado, String s) {
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
@@ -18,11 +18,11 @@ public class Utilidades {
     }
 
     /**
-     * @param teclado
-     * @param mensaje
-     * @param minimo
-     * @param maximo
-     * @return
+     * @param teclado lee entrada
+     * @param mensaje mensaje que se muestra en cada intento
+     * @param minimo valor mínimo permitido
+     * @param maximo valor máximo permitido
+     * @return el entero leído
      */
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         // Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
@@ -41,9 +41,9 @@ public class Utilidades {
     }
 
     /**
-     * @param teclado
-     * @param mensaje
-     * @return
+     * @param teclado lee la entrada
+     * @param mensaje mensaje que se muestra en cada intento
+     * @return la posición del día de la semana
      */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
@@ -57,8 +57,8 @@ public class Utilidades {
     }
 
     /**
-     * @param dia
-     * @return
+     * @param dia letra del día
+     * @return la posición del día
      */
     public static int diaSemanaAPosicion(String dia) {
         // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
@@ -79,8 +79,8 @@ public class Utilidades {
     }
 
     /**
-     * @param pos
-     * @return
+     * @param pos posición dentro de la semana
+     * @return el nombre del día o "Desconocido"
      */
     public static String posicionADiaSemana(int pos) {
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
