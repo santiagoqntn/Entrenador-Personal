@@ -1,14 +1,35 @@
 import java.io.IOException;
 
 public class CatalogoDeRutinas {
+    private Rutina[] rutinas;
+    private int numRutinas;
 
+    /**
+     * @param maxRutinasEnCatalogo maximo de rutinas del catálogo
+     */
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+        this.rutinas = new Rutina[Math.max(0, maxRutinasEnCatalogo)];
+        this.numRutinas = 0;
         // Inicialización del catálogo de rutinas
     }
 
+    /**
+     * @param rutina rutina a añadir
+     * @return true si se añadió y false si no
+     */
     public boolean agregarRutina(Rutina rutina) {
         // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
-        return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
+        boolean anadida = false;
+        if (rutina != null) {
+            if (numRutinas >= rutinas.length) {
+                System.out.println("No se pueden añadir más rutinas.");
+            } else {
+                rutinas[numRutinas] = rutina;
+                numRutinas++;
+                anadida = true;
+            }
+        }
+        return anadida;
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
