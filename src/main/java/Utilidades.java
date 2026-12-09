@@ -50,8 +50,7 @@ public class Utilidades {
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
         int posicion;
         do {
-            System.out.print(mensaje);
-            posicion = diaSemanaAPosicion(teclado.nextLine());
+            posicion = diaSemanaAPosicion(leerCadena(teclado, mensaje));
         } while (posicion == -1);
         return posicion;
     }
