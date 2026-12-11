@@ -66,15 +66,28 @@ public class CatalogoDeRutinas {
 
     public boolean catalogoCompleto() {
         // Comprueba si el catálogo de rutinas está completo
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
+        return numRutinas >= rutinas.length;
     }
 
     public int numRutinas() {
         // Devuelve el número de rutinas en el catálogo
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
+        return numRutinas;
     }
 
     public void eliminarRutina(Rutina seleccionada) {
+        int posicion = -1;
+        for (int i = 0; i <= numRutinas; i++) {
+            if (rutinas[i] == seleccionada){
+                posicion = i;
+            }
+        }
+        if (posicion != -1) {
+            for (int i = numRutinas - 1; i >= posicion; i--) {
+                rutinas[i] = rutinas[i - 1];
+            }
+            rutinas[numRutinas-1] = null;
+            numRutinas--;
+        }
         // Elimina una rutina del catálogo
     }
 }
